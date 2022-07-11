@@ -8,18 +8,18 @@ import java.time.Duration
 import kotlin.test.Test
 
 
-class BirthAndDeathReaderTest {
+class BirthAndDeath4635ReaderTest {
 
   val logger = KotlinLogging.logger { }
 
   @Test
   fun count() {
-    logger.info { "count = ${BirthAndDeathReader().read().size}" }
+    logger.info { "count = ${BirthAndDeath4635Reader().read().size}" }
   }
 
   @Test
   fun listAgeHistogram() {
-    val reader = BirthAndDeathReader()
+    val reader = BirthAndDeath4635Reader()
     reader.read().map { (birth, death) ->
       birth to Duration.between(birth.lmt, death.lmt).toDays() / 365
     }.groupBy { (_, age) -> age }

@@ -20,5 +20,5 @@ data class GPerson2(
   val lmt: LocalDateTime,
   val loc: Location,
   val place: String?,
-  var raw:String?
-                   ) : ILocation by loc, Serializable
+  var raw: String?
+) : ILocation by loc, Serializable

@@ -15,9 +15,10 @@ import java.time.LocalDateTime
  * 此為 2009 改版的格式 , 用 TAB 區隔欄位
  * 沒有性別！
  * 有四筆資料 Death 「早於」 Birth (2875, 2876, 4389, 4390) , txt 檔案已經 mark 起來
+ * 總共 4635 人
  * */
 
-class BirthAndDeathReader {
+class BirthAndDeath4635Reader {
 
   val logger = KotlinLogging.logger { }
 
