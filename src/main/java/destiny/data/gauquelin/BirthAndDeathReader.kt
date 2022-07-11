@@ -4,8 +4,7 @@
 package destiny.data.gauquelin
 
 import destiny.core.calendar.Location
-import java.io.InputStream
-import java.time.Duration
+import mu.KotlinLogging
 import java.time.LocalDateTime
 
 /**
@@ -15,28 +14,28 @@ import java.time.LocalDateTime
  * 讀取的是 http://cura.free.fr/gauq/902gdF1.html
  * 此為 2009 改版的格式 , 用 TAB 區隔欄位
  * 沒有性別！
- * 有四筆資料 Death 「早於」 Birth , txt 檔案已經 mark 起來
+ * 有四筆資料 Death 「早於」 Birth (2875, 2876, 4389, 4390) , txt 檔案已經 mark 起來
  * */
 
 class BirthAndDeathReader {
 
-  fun read() {
-    val iStream: InputStream = javaClass.getResourceAsStream("BirthAndDeath.txt")
-    iStream.bufferedReader(Charsets.UTF_8).useLines { sequence ->
+  val logger = KotlinLogging.logger { }
+
+  fun read(): List<Pair<GPerson2, GPerson2>> {
+    return {}.javaClass.getResourceAsStream("BirthAndDeath.txt")!!.bufferedReader(Charsets.UTF_8).useLines { sequence ->
       sequence
         .filterNot { it.startsWith("#") }
         .filterNot { it.isEmpty() }
-        .chunked(2).forEach { lines ->
+        .chunked(2).map { lines ->
           val birth = parseLine(lines[0])
           val death = parseLine(lines[1])
           require(death.lmt.isAfter(birth.lmt))
-          println("[${birth.number}] 存活 ${Duration.between(birth.lmt , death.lmt).toDays()} 日")
-
-        }
+          birth to death
+        }.toList()
     }
   }
 
-  fun parseLine(line : String) : GPerson2 {
+  private fun parseLine(line: String): GPerson2 {
     val tokens = line.split("\t").toList()
     val num = tokens[0].toInt()
     val day = tokens[2].toInt()
@@ -47,14 +46,15 @@ class BirthAndDeathReader {
     val sec = tokens[7].toInt()
     val ciCode = tokens[8]
 
-    val (tzid , minuteOffset) = ParseTools.getTzidAndMinuteOffset(tokens[9].toInt())
+    val (tzid, minuteOffset) = ParseTools.getTzidAndMinuteOffset(tokens[9].toInt())
     val lat = ParseTools.parseLat(tokens[10])
     val lng = ParseTools.parseLng(tokens[11])
 
-    val lmt = LocalDateTime.of(year , month , day , hour , min , sec)
+    val lmt = LocalDateTime.of(year, month, day, hour, min, sec)
     val loc = Location(lat, lng, tzid, minuteOffset)
 
-    return GPerson2(null , num , null , null , lmt , loc , null , line)
+    return GPerson2(null, num, null, null, lmt, loc, null, line)
   }
+
 
 }
