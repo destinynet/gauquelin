@@ -6,6 +6,7 @@ package destiny.data.gauquelin
 import mu.KotlinLogging
 import java.time.Duration
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 
 class BirthAndDeath4635ReaderTest {
@@ -14,7 +15,7 @@ class BirthAndDeath4635ReaderTest {
 
   @Test
   fun count() {
-    logger.info { "count = ${BirthAndDeath4635Reader().read().size}" }
+    assertEquals(4635, BirthAndDeath4635Reader().read().size)
   }
 
   @Test
