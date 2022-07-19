@@ -3,6 +3,7 @@
  */
 package destiny.data.gauquelin
 
+import destiny.tools.gauquelin.GPerson2
 import mu.KotlinLogging
 import kotlin.test.Test
 

@@ -18,6 +18,7 @@ import destiny.data.gauquelin.AbsProfReader.Companion.painters
 import destiny.data.gauquelin.AbsProfReader.Companion.politicians
 import destiny.data.gauquelin.AbsProfReader.Companion.scientists
 import destiny.data.gauquelin.AbsProfReader.Companion.sports
+import destiny.tools.gauquelin.GPerson2
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.test.context.ContextConfiguration

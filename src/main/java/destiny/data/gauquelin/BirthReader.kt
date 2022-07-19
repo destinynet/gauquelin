@@ -5,6 +5,8 @@ package destiny.data.gauquelin
 
 import destiny.core.Gender
 import destiny.core.calendar.Location
+import destiny.tools.gauquelin.GPerson2
+import destiny.tools.gauquelin.ParseTools
 import java.time.LocalDateTime
 
 

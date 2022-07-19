@@ -9,6 +9,7 @@ import destiny.core.News.EastWest
 import destiny.core.News.NorthSouth
 import destiny.core.calendar.Location
 import destiny.core.calendar.LocationTools
+import destiny.tools.gauquelin.GPerson2
 import destiny.tools.location.TimeZoneUtils
 import mu.KotlinLogging
 import java.io.Serializable

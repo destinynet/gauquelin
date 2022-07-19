@@ -3,6 +3,8 @@
  */
 package destiny.data.gauquelin
 
+import destiny.tools.gauquelin.GPerson2
+
 /**
  * http://cura.free.fr/gauq/902gdD9b.html
  * 五種心智問題 ... 格式都一樣
