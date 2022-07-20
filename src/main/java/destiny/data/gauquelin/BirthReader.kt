@@ -136,7 +136,7 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
     val min = tokens[7].toInt()
     val sec = tokens[8].toInt()
     val ciCode = tokens[9]
-    val (tzid, minuteOffset) = ParseTools.getTzidAndMinuteOffset(tokens[10].toInt())
+    val (tzid, minuteOffset) = getTzidAndMinuteOffset(tokens[10].toInt())
 
     val (lat, lng) = pl?.second?.let {
       it.first to it.second
@@ -160,7 +160,7 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
     val min = tokens[6].toInt()
     val sec = tokens[7].toInt()
     val ciCode = tokens[8]
-    val (tzid, minuteOffset) = ParseTools.getTzidAndMinuteOffset(tokens[9].toInt())
+    val (tzid, minuteOffset) = getTzidAndMinuteOffset(tokens[9].toInt())
 
     val (lat, lng) =
       if ((tokens[1] == "S" || tokens[1] == "D") && hospital != null) hospitalMap[hospital]!!
@@ -178,5 +178,13 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
     "F", "S" -> Gender.男
     "M", "D" -> Gender.女
     else -> throw RuntimeException("unknown gender $token")
+  }
+
+  private fun getTzidAndMinuteOffset(hour: Int): Pair<String, Int> {
+    return when (hour) {
+      0    -> "GMT" to 0
+      -1   -> "CET" to 480
+      else -> throw RuntimeException("Error hour : $hour")
+    }
   }
 }
