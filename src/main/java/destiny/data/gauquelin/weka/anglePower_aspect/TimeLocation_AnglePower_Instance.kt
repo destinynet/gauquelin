@@ -102,7 +102,7 @@ class TimeLocation_AnglePower_Instance(
     // ============ Aspect ============
     //val aspectCalculator = HoroscopeAspectsCalculatorModern()
 
-    for (data in aspectsCalculator.getAspectDataSet(horoscope.positionMap, Planet.list)) {
+    for (data in aspectsCalculator.getAspectPatterns(horoscope.positionMap, Planet.list)) {
       var aspectString = data.aspect.getTitle(Locale.ENGLISH)
       val twoPoints = TreeSet(data.points)
       val it = twoPoints.iterator()

@@ -3,7 +3,7 @@
  */
 package destiny.data.gauquelin
 
-import destiny.core.astrology.AspectData
+import destiny.core.astrology.IPointAspectPattern
 import destiny.core.astrology.Planet
 import destiny.tools.getTitle
 import java.io.Serializable
@@ -69,7 +69,7 @@ class GPersonAspect : Serializable {
   var uranusPluto: String? = null
   var neptunePluto: String? = null
 
-  fun setAspect(data: AspectData) {
+  fun setAspect(data: IPointAspectPattern) {
     val twoPoints = data.points
     val localeString = data.aspect.getTitle(Locale.ENGLISH)
 
