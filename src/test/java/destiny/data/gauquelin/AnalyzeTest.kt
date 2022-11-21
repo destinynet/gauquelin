@@ -29,7 +29,7 @@ import kotlin.test.Test
 @ExtendWith(SpringExtension::class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @ContextConfiguration(locations = ["classpath:core.xml"])
-class Analyze : DestinyCoreContext() {
+class AnalyzeTest : DestinyCoreContext() {
 
   private val allMental = AbsMentalReader.acd.plus(halp).plus(md).plus(mdp).plus(sch)
   private val allProfs = AbsProfReader.journalists.asSequence().plus(military).plus(musicians).plus(painters).plus(politicians).plus(scientists).plus(sports).toList()
