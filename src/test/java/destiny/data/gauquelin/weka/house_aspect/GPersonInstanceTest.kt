@@ -5,7 +5,7 @@ package destiny.data.gauquelin.weka.house_aspect
 
 import destiny.data.gauquelin.GDao
 import destiny.data.gauquelin.GPerson
-import destiny.tools.spring6.get
+import destiny.tools.spring.get
 import weka.classifiers.Classifier
 
 //TODO : JUnit4

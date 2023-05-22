@@ -4,7 +4,7 @@
  */
 package destiny.data.gauquelin
 
-import destiny.tools.spring6.get
+import destiny.tools.spring.get
 import jakarta.inject.Inject
 import jakarta.persistence.EntityManagerFactory
 import org.springframework.data.domain.PageRequest

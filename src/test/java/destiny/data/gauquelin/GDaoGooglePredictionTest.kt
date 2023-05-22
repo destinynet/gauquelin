@@ -4,7 +4,7 @@
  */
 package destiny.data.gauquelin
 
-import destiny.tools.spring6.get
+import destiny.tools.spring.get
 import jakarta.inject.Inject
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.extension.ExtendWith
