@@ -5,9 +5,9 @@
 package destiny.data.gauquelin
 
 import destiny.tools.spring.get
+import jakarta.inject.Inject
 import org.springframework.data.domain.PageRequest
 import org.springframework.transaction.annotation.Transactional
-import javax.inject.Inject
 import javax.persistence.EntityManagerFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals

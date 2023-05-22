@@ -5,13 +5,13 @@ package destiny.data.gauquelin.weka
 
 import destiny.data.gauquelin.GDao
 import destiny.data.gauquelin.GPerson
+import jakarta.inject.Inject
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.test.context.ContextConfiguration
 import org.springframework.test.context.junit.jupiter.SpringExtension
 import org.springframework.transaction.annotation.Transactional
 import java.util.*
-import javax.inject.Inject
 import kotlin.test.Test
 
 @ExtendWith(SpringExtension::class)

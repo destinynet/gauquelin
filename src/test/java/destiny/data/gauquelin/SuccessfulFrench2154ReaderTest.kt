@@ -5,11 +5,11 @@ package destiny.data.gauquelin
 
 import destiny.tools.location.IGeocoding
 import destiny.tools.location.TimeZoneService
+import jakarta.inject.Inject
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.test.context.ContextConfiguration
 import org.springframework.test.context.junit.jupiter.SpringExtension
-import javax.inject.Inject
 import kotlin.test.Test
 
 @ExtendWith(SpringExtension::class)
