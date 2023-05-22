@@ -6,9 +6,9 @@ package destiny.data.gauquelin
 
 import destiny.core.astrology.Planet
 import destiny.core.toString
+import jakarta.persistence.*
 import java.io.Serializable
 import java.util.*
-import javax.persistence.*
 
 /** 計算星體在四個角點的力量  */
 @Entity

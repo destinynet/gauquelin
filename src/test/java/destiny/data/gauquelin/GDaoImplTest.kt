@@ -4,11 +4,11 @@
  */
 package destiny.data.gauquelin
 
-import destiny.tools.spring.get
+import destiny.tools.spring6.get
 import jakarta.inject.Inject
+import jakarta.persistence.EntityManagerFactory
 import org.springframework.data.domain.PageRequest
 import org.springframework.transaction.annotation.Transactional
-import javax.persistence.EntityManagerFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

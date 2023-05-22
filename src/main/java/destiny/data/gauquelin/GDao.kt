@@ -4,10 +4,10 @@
  */
 package destiny.data.gauquelin
 
+import jakarta.persistence.EntityManager
+import jakarta.persistence.PersistenceContext
 import org.springframework.data.jpa.repository.JpaRepository
 import java.io.Serializable
-import javax.persistence.EntityManager
-import javax.persistence.PersistenceContext
 
 interface GDaoCustom {
   fun delete(h: GPersonHouse)

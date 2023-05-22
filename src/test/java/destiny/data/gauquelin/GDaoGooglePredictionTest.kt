@@ -4,7 +4,7 @@
  */
 package destiny.data.gauquelin
 
-import destiny.tools.spring.get
+import destiny.tools.spring6.get
 import jakarta.inject.Inject
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.extension.ExtendWith
@@ -29,7 +29,7 @@ class GDaoGooglePredictionTest {
   private lateinit var dao: GDao
 
   @Test
-  @javax.transaction.Transactional
+  @Transactional
   fun testPredict() {
     val p: GPerson = dao.get(3L)!!
     println(p.csv)
@@ -37,7 +37,7 @@ class GDaoGooglePredictionTest {
 
   /** 2011/5/4 ，輸出「工作」，每類工作上限 500人 , 全部 5000 人 */
   @Test
-  @javax.transaction.Transactional
+  @Transactional
   fun testExportJobEach5500() {
     val t = System.currentTimeMillis()
     val fos = FileOutputStream(File("jobs5500.csv"))
@@ -61,7 +61,7 @@ class GDaoGooglePredictionTest {
   /** 2011/5/1 只輸出「工作」「奇數」的資料  。作為初步的成品。跑起來全部費時 2.6 小時
    * 一半的資料就有 9271 rows  */
   @Test
-  @javax.transaction.Transactional
+  @Transactional
   fun testExportJobCsvOdd() {
     val t = System.currentTimeMillis()
     val fos = FileOutputStream(File("gauquelinJobOdd.csv"))
@@ -103,7 +103,7 @@ class GDaoGooglePredictionTest {
 
   /** (useless) 輸出所有 25478 筆資料，成 csv 格式。 跑起來很慢，花費  4.84 小時  */
   @Test
-  @javax.transaction.Transactional
+  @Transactional
   fun testExportCSV() {
     val fos = FileOutputStream(File("gauquelinAll.csv"))
     val total = dao.count()
@@ -127,7 +127,7 @@ class GDaoGooglePredictionTest {
 
   /** (useless) 輸出「奇數」的資料，成 CSV 格式 。就算只輸出一半，也花費 4.98 小時  */
   @Test
-  @javax.transaction.Transactional
+  @Transactional
   @Throws(IOException::class)
   fun testExportCsvOdd() {
     val fos = FileOutputStream(File("gauquelinOdd.csv"))

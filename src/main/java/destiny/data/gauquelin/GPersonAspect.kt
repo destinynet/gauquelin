@@ -6,9 +6,9 @@ package destiny.data.gauquelin
 import destiny.core.astrology.IPointAspectPattern
 import destiny.core.astrology.Planet
 import destiny.tools.getTitle
+import jakarta.persistence.*
 import java.io.Serializable
 import java.util.*
-import javax.persistence.*
 
 @Entity
 @Table(name = "aspect")

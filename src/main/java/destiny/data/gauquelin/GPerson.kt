@@ -5,11 +5,11 @@
 package destiny.data.gauquelin
 
 import destiny.core.calendar.LocationTools.decode
+import jakarta.persistence.*
 import org.hibernate.annotations.BatchSize
 import java.io.Serializable
 import java.time.LocalDateTime
 import java.util.*
-import javax.persistence.*
 
 /**
  * 高格林的一筆資料
