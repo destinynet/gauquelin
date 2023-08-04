@@ -9,8 +9,8 @@ import destiny.core.News.EastWest
 import destiny.core.News.NorthSouth
 import destiny.core.calendar.Location
 import destiny.core.calendar.LocationTools
+import destiny.core.calendar.TimeTools
 import destiny.tools.gauquelin.GPerson2
-import destiny.tools.location.TimeZoneUtils
 import mu.KotlinLogging
 import java.io.Serializable
 import java.time.LocalDate
@@ -65,7 +65,7 @@ class ParseUtils : Serializable {
 
         // -1 的話，代表「東一區」
         val tz: Int = st.nextToken().toInt().let { 0 - it }
-        TimeZoneUtils.getTimeZone(tz * 60).id // 資料已經都是 GMT 了 , 所以此 tz int 其實沒有實際作用
+        TimeTools.findZoneIdByMinutes(tz * 60) // 資料已經都是 GMT 了 , 所以此 tz int 其實沒有實際作用
 
 
         val (northSouth, latDeg, latMin) = parseLat(st.nextToken())
