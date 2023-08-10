@@ -11,7 +11,6 @@ import destiny.core.astrology.HouseSystem.*
 import destiny.core.astrology.IHoroscopeModel
 import destiny.core.astrology.Planet
 import destiny.core.calendar.LocationTools
-import destiny.core.calendar.TimeTools
 import org.springframework.data.domain.PageRequest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -156,9 +155,6 @@ class GPersonDaoImplTest : AbstractGauquelinTest() {
 
   private fun processHouses(p: GPerson, hc: IHoroscopeModel) {
     val housePlacidus = GPersonHouse()
-
-    val gmtJulDay = TimeTools.getGmtJulDay(hc.lmt, hc.location)
-
 
     val horoscopePlacidus = horoscopeFeature.getModel(hc.lmt, hc.location, horoscope { houseSystem = PLACIDUS })
     //hc.setHouseSystem(HouseSystem.PLACIDUS);

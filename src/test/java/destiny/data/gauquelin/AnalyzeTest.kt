@@ -7,7 +7,7 @@ import destiny.core.DestinyCoreContext
 import destiny.core.astrology.*
 import destiny.core.astrology.AspectsCalculatorImplBuilder.Companion.aspectsCalculatorImpl
 import destiny.core.astrology.HoroscopeConfigBuilder.Companion.horoscope
-import destiny.core.calendar.TimeTools
+import destiny.core.calendar.TimeTools.toGmtJulDay
 import destiny.data.gauquelin.AbsMentalReader.Companion.halp
 import destiny.data.gauquelin.AbsMentalReader.Companion.md
 import destiny.data.gauquelin.AbsMentalReader.Companion.mdp
@@ -86,7 +86,7 @@ class AnalyzeTest : DestinyCoreContext() {
     val patternContext = PatternContext(AspectEffectiveModern(), aspectsCalculator)
 
     persons.map { p ->
-      val gmtJulDay = TimeTools.getGmtJulDay(p.lmt, p.loc)
+      val gmtJulDay = p.lmt.toGmtJulDay(p.loc)
       val horoModel: IHoroscopeModel = horoscopeFeature.getModel(gmtJulDay, p.loc, horoscope { points = pointsToShow})
       val starPosMap: Map<AstroPoint, IPos> = horoModel.positionMap
       val cuspDegreeMap: Map<Int, ZodiacDegree> = horoModel.cuspDegreeMap
@@ -131,7 +131,7 @@ class AnalyzeTest : DestinyCoreContext() {
     val patternContext = PatternContext(AspectEffectiveModern(), aspectsCalculator)
 
     val effectiveMap = persons.map { p ->
-      val gmtJulDay = TimeTools.getGmtJulDay(p.lmt, p.loc)
+      val gmtJulDay = p.lmt.toGmtJulDay(p.loc)
 
       val horoModel: IHoroscopeModel = horoscopeFeature.getModel(gmtJulDay, p.loc, horoscope { points = pointsToShow})
       val starPosMap: Map<AstroPoint, IPos> = horoModel.positionMap
