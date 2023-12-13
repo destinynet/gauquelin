@@ -68,7 +68,7 @@ class TimeLocation_House_Aspect_Instance(
     // ============ Aspect ============
     //val aspectCalculator = HoroscopeAspectsCalculatorModern()
 
-    for (data in aspectsCalculator.getAspectPatterns(horoscope.positionMap, Planet.list)) {
+    for (data in aspectsCalculator.getAspectPatterns(horoscope.positionMap, Planet.planetSet)) {
       var aspectString = data.aspect.getTitle(Locale.ENGLISH)
       val twoPoints = TreeSet(data.points)
       val it = twoPoints.iterator()
