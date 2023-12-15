@@ -19,7 +19,7 @@ import java.time.chrono.ChronoLocalDateTime
 import java.util.*
 
 class TimeLocation_AnglePower_Instance(
-  private val horoscopeFeature: Feature<HoroscopeConfig, IHoroscopeModel>,
+  private val horoscopeFeature: Feature<IHoroscopeConfig, IHoroscopeModel>,
   private val horoscopeConfig: HoroscopeConfig,
   private val time: ChronoLocalDateTime<*>,
   private val location: ILocation,
