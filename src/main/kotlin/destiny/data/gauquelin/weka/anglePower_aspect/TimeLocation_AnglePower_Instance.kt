@@ -74,9 +74,13 @@ class TimeLocation_AnglePower_Instance(
   /**
    * 這是 anglePower + Aspect 的 instance
    */
-  override fun getInstance(): Instance {
+  override val instance: Instance
+    get() {
+
     val instance = Instance(instances.numAttributes())
     instance.setDataset(instances)
+
+
 
 //    val context = horoContext {
 //      points(pointSet)

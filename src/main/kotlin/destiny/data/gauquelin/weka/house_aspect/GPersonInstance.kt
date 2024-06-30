@@ -28,7 +28,8 @@ class GPersonInstance(private val gperson: GPerson) : InstanceIF {
     }
   }
 
-  override fun getInstance(): Instance {
+  override val instance: Instance
+    get() {
     System.err.println("instances = $instances")
     val instance = Instance(instances!!.numAttributes())
     instance.setDataset(instances)

@@ -42,11 +42,11 @@ class TimeLocation_House_Aspect_Instance(
     return instances
   }
 
-
   /**
    * 這是 House + Aspect 的 instance
    */
-  override fun getInstance(): Instance {
+  override val instance: Instance
+    get() {
 
     val instances = getInstancesFromFile()
     val instance = Instance(instances.numAttributes())
