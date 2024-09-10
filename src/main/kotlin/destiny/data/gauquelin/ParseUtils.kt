@@ -11,7 +11,7 @@ import destiny.core.calendar.Location
 import destiny.core.calendar.LocationTools
 import destiny.core.calendar.TimeTools
 import destiny.tools.gauquelin.GPerson2
-import mu.KotlinLogging
+import destiny.tools.KotlinLogging
 import java.io.Serializable
 import java.time.LocalDate
 import java.time.LocalDateTime

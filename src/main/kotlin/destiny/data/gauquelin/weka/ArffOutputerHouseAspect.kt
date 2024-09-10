@@ -4,7 +4,7 @@
 package destiny.data.gauquelin.weka
 
 import destiny.data.gauquelin.GPerson
-import mu.KotlinLogging
+import destiny.tools.KotlinLogging
 import java.io.BufferedWriter
 import java.io.FileWriter
 import java.io.Serializable

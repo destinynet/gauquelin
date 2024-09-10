@@ -8,7 +8,7 @@ import destiny.core.astrology.Planet
 import destiny.core.toString
 import destiny.data.gauquelin.GPerson
 import destiny.data.gauquelin.RefUtil
-import mu.KotlinLogging
+import destiny.tools.KotlinLogging
 import java.io.BufferedWriter
 import java.io.FileWriter
 import java.util.*
