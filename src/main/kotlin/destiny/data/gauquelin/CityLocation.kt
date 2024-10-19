@@ -35,7 +35,7 @@ class CityLocation : Serializable {
     val lon = java.lang.Double.parseDouble(st.nextToken())
 
     //TODO : 目前資料都是 gmt，時差為 0
-    return Location(lat, lon, "GMT")
+    return Location.of(lat, lon, "GMT")
   }
 
   companion object {

@@ -4,9 +4,9 @@
 package destiny.data.gauquelin
 
 import destiny.core.calendar.Location
+import destiny.tools.KotlinLogging
 import destiny.tools.gauquelin.GPerson2
 import destiny.tools.gauquelin.ParseTools
-import destiny.tools.KotlinLogging
 import java.time.LocalDateTime
 
 /**
@@ -48,7 +48,7 @@ class FrenchPriests880Reader {
     val code = tokens[5]
     val lat = ParseTools.parseLat(tokens[6])
     val lng = ParseTools.parseLng(tokens[7])
-    val loc = Location(lat, lng, tzid)
+    val loc = Location.of(lat, lng, tzid)
     val name = tokens[8]
     return GPerson2(null, num, name, null, lmt, loc, null, line)
   }
