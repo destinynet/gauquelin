@@ -3,7 +3,7 @@
  */
 package destiny.data.gauquelin.weka.house_aspect
 
-import destiny.core.astrology.IAspectsCalculator
+import destiny.core.astrology.IAspectCalculator
 import destiny.core.astrology.IHoroscopeConfig
 import destiny.core.astrology.IHoroscopeModel
 import destiny.core.astrology.Planet
@@ -23,7 +23,7 @@ import java.util.*
 class TimeLocation_House_Aspect_Instance(
   horoscopeFeature: Feature<IHoroscopeConfig, IHoroscopeModel>,
   time: LocalDateTime, location: Location,
-  private val aspectsCalculator : IAspectsCalculator) : InstanceIF {
+  private val aspectCalculator : IAspectCalculator) : InstanceIF {
   private val horoscope: IHoroscopeModel = horoscopeFeature.getModel(time, location)
 
 
@@ -66,9 +66,9 @@ class TimeLocation_House_Aspect_Instance(
     }
 
     // ============ Aspect ============
-    //val aspectCalculator = HoroscopeAspectsCalculatorModern()
+    //val aspectCalculator = HoroscopeAspectCalculatorModern()
 
-    for (data in aspectsCalculator.getAspectPatterns(horoscope.positionMap, Planet.planetSet)) {
+    for (data in aspectCalculator.getAspectPatterns(horoscope.positionMap, Planet.planetSet)) {
       var aspectString = data.aspect.getTitle(Locale.ENGLISH)
       val twoPoints = TreeSet(data.points)
       val it = twoPoints.iterator()

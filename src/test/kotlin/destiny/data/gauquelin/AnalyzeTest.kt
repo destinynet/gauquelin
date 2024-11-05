@@ -5,7 +5,7 @@ package destiny.data.gauquelin
 
 import destiny.core.DestinyCoreContext
 import destiny.core.astrology.*
-import destiny.core.astrology.AspectsCalculatorImplBuilder.Companion.aspectsCalculatorImpl
+import destiny.core.astrology.AspectCalculatorImplBuilder.Companion.aspectCalculatorImpl
 import destiny.core.astrology.HoroscopeConfigBuilder.Companion.horoscope
 import destiny.core.calendar.TimeTools.toGmtJulDay
 import destiny.data.gauquelin.AbsMentalReader.Companion.halp
@@ -36,9 +36,9 @@ class AnalyzeTest : DestinyCoreContext() {
 
   private val pointsToShow = setOf(*Planet.values, *Axis.array)
 
-  private val aspectsCalculator = aspectsCalculatorImpl { modern {} }
+  private val aspectCalculator = aspectCalculatorImpl { modern {} }
 
-  //private val horoAspectsCalculator = HoroscopeAspectsCalculator(aspectsCalculator)
+  //private val horoAspectCalculator = HoroscopeAspectCalculator(aspectCalculator)
 
 
   @Test
@@ -83,7 +83,7 @@ class AnalyzeTest : DestinyCoreContext() {
     var total = 0
     var matched = 0
 
-    val patternContext = PatternContext(AspectEffectiveModern(), aspectsCalculator)
+    val patternContext = PatternContext(AspectEffectiveModern(), aspectCalculator)
 
     persons.map { p ->
       val gmtJulDay = p.lmt.toGmtJulDay(p.loc)
@@ -128,7 +128,7 @@ class AnalyzeTest : DestinyCoreContext() {
     var total = 0
     var matched = 0
 
-    val patternContext = PatternContext(AspectEffectiveModern(), aspectsCalculator)
+    val patternContext = PatternContext(AspectEffectiveModern(), aspectCalculator)
 
     val effectiveMap = persons.map { p ->
       val gmtJulDay = p.lmt.toGmtJulDay(p.loc)
@@ -140,10 +140,10 @@ class AnalyzeTest : DestinyCoreContext() {
       total++
 
       logger.trace("raw = {}" , p.raw)
-      aspectsCalculator.getPointAspectAndScore(Axis.RISING , starPosMap  ,
-        points = setOf(Planet.JUPITER),
+      aspectCalculator.getPointAspectAndScore(Axis.RISING, starPosMap,
+                                              points = setOf(Planet.JUPITER),
 //        points = setOf(*Axis.array , *Planet.array),
-        aspects = setOf(Aspect.TRINE , Aspect.SEXTILE))
+                                              aspects = setOf(Aspect.TRINE , Aspect.SEXTILE))
         .filter { (_ , _ , score) -> score > 0.8 }
     }.filter { it.isNotEmpty() }
 

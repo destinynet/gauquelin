@@ -3,7 +3,7 @@
  */
 package destiny.data.gauquelin.weka.house_aspect
 
-import destiny.core.astrology.AspectsCalculatorImplBuilder.Companion.aspectsCalculatorImpl
+import destiny.core.astrology.AspectCalculatorImplBuilder.Companion.aspectCalculatorImpl
 import destiny.core.calendar.locationOf
 import destiny.data.gauquelin.AbstractGauquelinTest
 import java.time.LocalDateTime
@@ -18,7 +18,7 @@ class TimeLocation_House_Aspect_InstanceTest : AbstractGauquelinTest() {
 
     for (i in 1..1) {
       val tli = TimeLocation_House_Aspect_Instance(horoscopeFeature, LocalDateTime.of(2000, 9, i, 0, 0, 0),
-        locationOf(Locale.TAIWAN), aspectsCalculatorImpl { modern {} })
+                                                   locationOf(Locale.TAIWAN), aspectCalculatorImpl { modern {} })
       val instance = tli.instance
       println(instance)
 

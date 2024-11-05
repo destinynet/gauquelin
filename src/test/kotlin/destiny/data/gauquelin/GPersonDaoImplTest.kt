@@ -5,7 +5,7 @@
 package destiny.data.gauquelin
 
 import destiny.core.astrology.Aspect
-import destiny.core.astrology.AspectsCalculatorImplBuilder.Companion.aspectsCalculatorImpl
+import destiny.core.astrology.AspectCalculatorImplBuilder.Companion.aspectCalculatorImpl
 import destiny.core.astrology.HoroscopeConfigBuilder.Companion.horoscope
 import destiny.core.astrology.HouseSystem.*
 import destiny.core.astrology.IHoroscopeModel
@@ -145,7 +145,7 @@ class GPersonDaoImplTest : AbstractGauquelinTest() {
   private fun processAspect(hc: IHoroscopeModel): GPersonAspect {
     val gpa = GPersonAspect()
 
-    val aspectCalculator = aspectsCalculatorImpl { modern {} }
+    val aspectCalculator = aspectCalculatorImpl { modern {} }
 
     for (data in aspectCalculator.getAspectPatterns(hc.positionMap, Planet.planetSet, Aspect.getAspects(Aspect.Importance.HIGH).toSet())) {
       gpa.setAspect(data)

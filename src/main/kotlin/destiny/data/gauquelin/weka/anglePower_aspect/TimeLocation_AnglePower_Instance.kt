@@ -23,7 +23,7 @@ class TimeLocation_AnglePower_Instance(
   private val horoscopeConfig: HoroscopeConfig,
   private val time: ChronoLocalDateTime<*>,
   private val location: ILocation,
-  private val aspectsCalculator : IAspectsCalculator) : InstanceIF  {
+  private val aspectCalculator : IAspectCalculator) : InstanceIF  {
 
 
 
@@ -104,9 +104,9 @@ class TimeLocation_AnglePower_Instance(
     }
 
     // ============ Aspect ============
-    //val aspectCalculator = HoroscopeAspectsCalculatorModern()
+    //val aspectCalculator = HoroscopeAspectCalculatorModern()
 
-    for (data in aspectsCalculator.getAspectPatterns(horoscope.positionMap, Planet.planetSet)) {
+    for (data in aspectCalculator.getAspectPatterns(horoscope.positionMap, Planet.planetSet)) {
       var aspectString = data.aspect.getTitle(Locale.ENGLISH)
       val twoPoints = TreeSet(data.points)
       val it = twoPoints.iterator()

@@ -4,7 +4,7 @@
  */
 package destiny.data.gauquelin.weka.anglePower_aspect
 
-import destiny.core.astrology.AspectsCalculatorImplBuilder.Companion.aspectsCalculatorImpl
+import destiny.core.astrology.AspectCalculatorImplBuilder.Companion.aspectCalculatorImpl
 import destiny.core.astrology.HoroscopeConfig
 import destiny.core.calendar.locationOf
 import destiny.data.gauquelin.AbstractGauquelinTest
@@ -22,7 +22,7 @@ class TimeLocation_AnglePower_InstanceTest : AbstractGauquelinTest() {
                                                    HoroscopeConfig(),
                                                    LocalDateTime.of(1900, 7, i, i, 0, 0),
                                                    locationOf(Locale.TAIWAN),
-                                                   aspectsCalculatorImpl { modern {} })
+                                                   aspectCalculatorImpl { modern {} })
         val instance = tli.instance
         //System.out.println(instance);
 
