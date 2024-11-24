@@ -17,7 +17,7 @@
 
   <context:annotation-config/>
 
-  <bean id="emfGauquelin" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+  <bean id="emfGauquelin" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean" depends-on="cacheManagerFactory">
     <property name="persistenceUnitName" value="gauquelin"/>
   </bean>
 
