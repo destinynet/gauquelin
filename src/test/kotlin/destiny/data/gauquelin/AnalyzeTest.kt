@@ -144,7 +144,7 @@ class AnalyzeTest : DestinyCoreContext() {
                                               points = setOf(Planet.JUPITER),
 //        points = setOf(*Axis.array , *Planet.array),
                                               aspects = setOf(Aspect.TRINE , Aspect.SEXTILE))
-        .filter { (_ , _ , score) -> score > 0.8 }
+        .filter { (_ , _ , score) -> score.value > 0.8 }
     }.filter { it.isNotEmpty() }
 
     logger.info("total = {} , effective = {} , ratio = {}" , total , effectiveMap.size , (effectiveMap.size / total.toDouble()) )
