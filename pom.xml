@@ -6,7 +6,7 @@
   <parent>
     <artifactId>destiny-parent</artifactId>
     <groupId>destiny</groupId>
-    <version>0.0.1</version>
+    <version>0.0.1-SNAPSHOT</version>
   </parent>
   <artifactId>destiny-gauquelin</artifactId>
   <name>destiny-gauquelin</name>
