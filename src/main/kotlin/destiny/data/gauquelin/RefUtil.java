@@ -1,7 +1,7 @@
 /**
- * @author smallufo 
+ * @author smallufo
  * Created on 2009/3/21 at 上午 12:32:59
- */ 
+ */
 package destiny.data.gauquelin;
 
 import java.lang.reflect.Method;
@@ -12,19 +12,19 @@ import java.util.List;
 public class RefUtil
 {
   private Object o;
-  
+
   public RefUtil(Object o)
   {
     this.o = o;
   }
-  
+
   @SuppressWarnings("rawtypes")
   public static List<String> getProperties(Class clazz)
   {
     List<String> properties = Collections.synchronizedList(new ArrayList<String>());
     for (Method method : clazz.getDeclaredMethods())
     {
-      String methodName = method.getName(); 
+      String methodName = method.getName();
       if (methodName.startsWith("get"))
       {
         String first = methodName.substring(3,4);
@@ -35,7 +35,7 @@ public class RefUtil
     }
     return properties;
   }
-  
+
   /**
    * 成功則傳回 true , 失敗則 false
    */
@@ -54,7 +54,7 @@ public class RefUtil
       return false;
     }
   }
-  
+
   public Object getValue(String propName)
   {
     String first = propName.substring(0,1);

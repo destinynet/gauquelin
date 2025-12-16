@@ -25,10 +25,7 @@ class TimeLocation_AnglePower_Instance(
   private val location: ILocation,
   private val aspectCalculator : IAspectCalculator) : InstanceIF  {
 
-
-
-
-  val pointSet = setOf<AstroPoint>(*Planet.values, *Asteroid.values, *Hamburger.values, *FixedStar.values, *LunarNode.trueArray)
+  val pointSet = setOf<AstroPoint>(*Planet.values, *Asteroid.values, *Hamburger.values, *FixedStar.values, *LunarNode.values)
 
 
   val instances: Instances by lazy {
