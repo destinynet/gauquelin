@@ -79,7 +79,7 @@ class AbsProfReader(private val dataFile: String,
   companion object {
     val actors = AbsProfReader("actor.txt", "actor_name.txt").listWithOptionalName
     val journalists = AbsProfReader("journalist.txt").list
-    val military = AbsProfReader("military.txt", "military_name.txt", Gender.男).listWithOptionalName
+    val military = AbsProfReader("military.txt", "military_name.txt", Gender.M).listWithOptionalName
     val musicians = AbsProfReader("musician.txt", "musician_name.txt").listWithOptionalName
     val painters = AbsProfReader("painter.txt", "painter_name.txt").listWithOptionalName
     val politicians = AbsProfReader("politician.txt", "politician_name.txt").listWithOptionalName

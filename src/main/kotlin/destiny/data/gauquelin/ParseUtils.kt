@@ -10,8 +10,8 @@ import destiny.core.News.NorthSouth
 import destiny.core.calendar.Location
 import destiny.core.calendar.LocationTools
 import destiny.core.calendar.TimeTools
-import destiny.tools.gauquelin.GPerson2
 import destiny.tools.KotlinLogging
+import destiny.tools.gauquelin.GPerson2
 import java.io.Serializable
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -186,8 +186,8 @@ class ParseUtils : Serializable {
 
         val gender = st.nextToken().let {
           when (it) {
-            "M" -> Gender.男
-            "F" -> Gender.女
+            "M" -> Gender.M
+            "F" -> Gender.F
             else -> throw Exception("Unknown Gender : $it , line = $line")
           }
         }

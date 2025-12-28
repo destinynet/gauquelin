@@ -175,8 +175,8 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
   }
 
   private fun parseGender(token: String): Gender = when (token) {
-    "F", "S" -> Gender.男
-    "M", "D" -> Gender.女
+    "F", "S" -> Gender.M
+    "M", "D" -> Gender.F
     else -> throw RuntimeException("unknown gender $token")
   }
 
