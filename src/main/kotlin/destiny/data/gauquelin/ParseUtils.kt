@@ -63,18 +63,20 @@ class ParseUtils : Serializable {
         val minute = st.nextToken().toInt()
         val second = st.nextToken().toInt()
 
-        // -1 的話，代表「東一區」
-        val tz: Int = st.nextToken().toInt().let { 0 - it }
-        TimeTools.findZoneIdByMinutes(tz * 60) // 資料已經都是 GMT 了 , 所以此 tz int 其實沒有實際作用
-
+        // TZ 欄位：0 = GMT zone (法國), -1 = CET/GMT+1 (德國/義大利/比利時)
+        // CURA 資料存的是 Legal Time（出生證明上的鐘面時間），不是 GMT。
+        // UT = LT - TZ（TZ=-1 時，UT = LT + 1）
+        // 參考：https://tig12.github.io/g5/timezone.html
+        // 之前的註解「資料已經都是 GMT 了」是錯誤的 — 只有 TZ=0 的法國資料恰好等於 GMT。
+        val tzRaw: Int = st.nextToken().toInt()  // 0 or -1
+        val tzOffsetMinutes: Int = (0 - tzRaw) * 60  // -1 → +60 分鐘 (CET = GMT+1)
 
         val (northSouth, latDeg, latMin) = parseLat(st.nextToken())
         val (eastWest, lngDeg, lngMin) = parseLng(st.nextToken())
-        // 都是 GMT 時間
 
-        val time = LocalDateTime.of(year, month, day, hour, minute, second)
-
-
+        // Legal Time（當地法定時間），需要減去 TZ offset 才是 GMT
+        val legalTime = LocalDateTime.of(year, month, day, hour, minute, second)
+        val time = legalTime.minusMinutes(tzOffsetMinutes.toLong())
 
         val location = Location(
           eastWest, lngDeg, lngMin, 0.0,
@@ -137,7 +139,7 @@ class ParseUtils : Serializable {
 
       val name = st.nextToken()
 
-      // 時間都是 GMT , 因為沒有時區這欄，所以推測都是 GMT
+      // Sport450 格式沒有 TZ 欄，推測都是 GMT（全為法國資料，TZ=0）
       val time = LocalDateTime.of(year, month, day, hour, minute, second)
 
       val location = Location(
@@ -200,13 +202,15 @@ class ParseUtils : Serializable {
         val minute = st.nextToken().toInt()
         val second = st.nextToken().toInt()
 
-        val tz = Integer.parseInt(st.nextToken()) // -1 的話，代表「東一區」
+        // TZ: 0=GMT, -1=CET(GMT+1). 資料存的是 Legal Time，UT = LT - TZ
+        val tzRaw = Integer.parseInt(st.nextToken())
+        val tzOffsetMinutes = (0 - tzRaw) * 60
 
         val (northSouth, latDeg, latMin) = parseLat(st.nextToken())
         val (eastWest, lngDeg, lngMin) = parseLng(st.nextToken())
 
-        // 都是 GMT 時間
-        val time = LocalDateTime.of(year, month, day, hour, minute, second)
+        val legalTime = LocalDateTime.of(year, month, day, hour, minute, second)
+        val time = legalTime.minusMinutes(tzOffsetMinutes.toLong())
         val location = Location(eastWest, lngDeg, lngMin, 0.0, northSouth, latDeg, latMin, 0.0, "GMT", null, 0.0)
 
         val COD = st.nextToken()
