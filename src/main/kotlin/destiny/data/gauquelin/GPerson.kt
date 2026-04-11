@@ -5,8 +5,6 @@
 package destiny.data.gauquelin
 
 import destiny.core.calendar.LocationTools.decode
-import jakarta.persistence.*
-import org.hibernate.annotations.BatchSize
 import java.io.Serializable
 import java.time.LocalDateTime
 import java.util.*
@@ -14,15 +12,8 @@ import java.util.*
 /**
  * 高格林的一筆資料
  */
-@Entity
-@Table(name = "person")
-@Cacheable
-@BatchSize(size = 10)
 class GPerson : Serializable {
   /** 資料庫的 id  */
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id")
   var id: Long = 0
   var category: String? = null
   /** 原始的 number ，每種職業會有獨一的 number . 不同職業的 number 會重複，不可拿來做 index  */
@@ -38,19 +29,10 @@ class GPerson : Serializable {
   /** 原始資料  */
   var raw: String? = null
   /** 星體位於什麼宮  */
-  @BatchSize(size = 100)
-  @OneToMany(mappedBy = "gperson", cascade = [CascadeType.ALL], fetch = FetchType.EAGER, orphanRemoval = true)
-  @MapKey(name = "house")
   var houseMap: MutableMap<String, GPersonHouse> = Collections.synchronizedMap(HashMap<String, GPersonHouse>())
   /** 星體交角資料  */
-  @BatchSize(size = 100)
-  @OneToOne(mappedBy = "gperson")
-  @JoinColumn(name = "personId")
   var aspect: GPersonAspect? = null
   /** 交角強度  */
-  @BatchSize(size = 100)
-  @OneToOne(mappedBy = "gperson")
-  @JoinColumn(name = "personId")
   var anglePower: GPersonAnglePower? = null
   //何星體位於哪一宮
   //任兩顆星是否呈現交角，或哪種交角

@@ -6,21 +6,13 @@ package destiny.data.gauquelin
 import destiny.core.astrology.IPointAspectPattern
 import destiny.core.astrology.Planet
 import destiny.tools.getTitle
-import jakarta.persistence.*
 import java.io.Serializable
 import java.util.*
 
-@Entity
-@Table(name = "aspect")
-@Cacheable
 /** 一個命盤的任兩顆星呈現什麼交角  */
 class GPersonAspect : Serializable {
-  @Id
-  @Column(name = "personId")
   var personId: Long = 0
 
-  @OneToOne
-  @PrimaryKeyJoinColumn
   var gperson: GPerson? = null
 
   var sunMoon: String? = null

@@ -3,21 +3,12 @@
  */
 package destiny.data.gauquelin
 
-import jakarta.persistence.*
 import java.io.Serializable
 
-@Entity
-@Table(name = "house")
-@Cacheable
 class GPersonHouse : Serializable {
   /** 資料庫的 id  */
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id")
   var id: Long = 0
 
-  @ManyToOne
-  @JoinColumn(name = "personId", insertable = false, updatable = false)
   var gperson: GPerson? = null
 
   var house: String? = null
