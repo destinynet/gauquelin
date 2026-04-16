@@ -144,6 +144,11 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
 
     val cod = tokens[13]
 
+    // ⚠️ BUG: lmt 其實是 Legal Time（出生證明鐘面時間），非 GMT。
+    // 當 TZ=-1 (CET) 時，需要 UT = LT + 1h，但此處未做轉換。
+    // Series B 有 237 筆、Series E 有 2,306 筆 TZ=-1 的紀錄會受影響。
+    // 已改用 Python birth_reader.py 正確處理，此 Kotlin 版本僅供參考。
+    // 參考: ParseUtils.kt (commit 2876a82) 已修正同樣問題。
     val lmt = LocalDateTime.of(year, month, day, hour, min, sec)
     val loc = Location.of(lat, lng, tzid, minuteOffset)
 
@@ -168,6 +173,7 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
 
     val cod = tokens[12]
 
+    // ⚠️ BUG: 同上，lmt 實際是 Legal Time，TZ=-1 時未轉換為 UT。
     val lmt = LocalDateTime.of(year, month, day, hour, min, sec)
     val loc = Location.of(lat, lng, tzid, minuteOffset)
 
@@ -180,10 +186,14 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
     else -> throw RuntimeException("unknown gender $token")
   }
 
+  // ⚠️ BUG: CET 的 minuteOffset 應為 60（分鐘），不是 480。
+  // 480 分鐘 = 8 小時，明顯錯誤。
+  // 且即使修正為 60，上面的 lmt 仍未做 LegalTime → UT 轉換。
+  // 正確做法見 ParseUtils.kt (commit 2876a82) 或 Python birth_reader.py。
   private fun getTzidAndMinuteOffset(hour: Int): Pair<String, Int> {
     return when (hour) {
       0    -> "GMT" to 0
-      -1   -> "CET" to 480
+      -1   -> "CET" to 480  // ⚠️ 應為 60，且 lmt 需轉換
       else -> throw RuntimeException("Error hour : $hour")
     }
   }
