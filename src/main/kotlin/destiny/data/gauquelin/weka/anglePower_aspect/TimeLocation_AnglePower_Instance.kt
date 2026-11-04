@@ -6,7 +6,6 @@ package destiny.data.gauquelin.weka.anglePower_aspect
 
 import destiny.core.astrology.*
 import destiny.core.calendar.ILocation
-import destiny.core.toString
 import destiny.data.gauquelin.RefUtil
 import destiny.data.gauquelin.UtilHoroscopeAnglePower
 import destiny.data.gauquelin.weka.InstanceIF
@@ -91,13 +90,13 @@ class TimeLocation_AnglePower_Instance(
     val anglePower = util.anglePower
     val refUtil = RefUtil(anglePower)
     for (p in Planet.values) {
-      val planetDirStr = p.toString(Locale.ENGLISH).lowercase(Locale.getDefault()) + "Dir"
+      val planetDirStr = p.getTitle(Locale.ENGLISH).lowercase(Locale.getDefault()) + "Dir"
       val planetDir = instances.attribute(planetDirStr)
-      instance.setValue(planetDir, refUtil.getValue(p.toString(Locale.ENGLISH)) as String)
+      instance.setValue(planetDir, refUtil.getValue(p.getTitle(Locale.ENGLISH)) as String)
 
-      val planetPowerStr = p.toString(Locale.ENGLISH).lowercase(Locale.getDefault()) + "Power"
+      val planetPowerStr = p.getTitle(Locale.ENGLISH).lowercase(Locale.getDefault()) + "Power"
       val planetPower = instances.attribute(planetPowerStr)
-      instance.setValue(planetPower, refUtil.getValue(p.toString(Locale.ENGLISH).lowercase(Locale.getDefault()) + "Power") as Double)
+      instance.setValue(planetPower, refUtil.getValue(p.getTitle(Locale.ENGLISH).lowercase(Locale.getDefault()) + "Power") as Double)
     }
 
     // ============ Aspect ============
@@ -109,7 +108,7 @@ class TimeLocation_AnglePower_Instance(
       val it = twoPoints.iterator()
       val p1 = it.next()
       val p2 = it.next()
-      val propName = p1.toString(Locale.ENGLISH).lowercase(Locale.getDefault()) + p2.toString(Locale.ENGLISH)
+      val propName = p1.getTitle(Locale.ENGLISH).lowercase(Locale.getDefault()) + p2.getTitle(Locale.ENGLISH)
 
       //看看是否有此 Attribute
       val attr = instances.attribute(propName)

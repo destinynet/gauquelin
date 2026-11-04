@@ -5,7 +5,6 @@
 package destiny.data.gauquelin.weka
 
 import destiny.core.astrology.Planet
-import destiny.core.toString
 import destiny.data.gauquelin.GPerson
 import destiny.data.gauquelin.RefUtil
 import destiny.tools.KotlinLogging
@@ -119,10 +118,10 @@ class ArffOutputterAnglePowerAspect(private val gpersons: List<GPerson>, private
 
         refUtil = RefUtil(anglePower)
         for (planet in Planet.values) {
-          val dir = refUtil.getValue(planet.toString(Locale.ENGLISH).lowercase(Locale.getDefault())) as String
+          val dir = refUtil.getValue(planet.getTitle(Locale.ENGLISH).lowercase(Locale.getDefault())) as String
           sb.append(dir)
           sb.append(",")
-          val d = refUtil.getValue(planet.toString(Locale.ENGLISH).lowercase(Locale.getDefault()) + "Power") as Double
+          val d = refUtil.getValue(planet.getTitle(Locale.ENGLISH).lowercase(Locale.getDefault()) + "Power") as Double
           sb.append(d)
           sb.append(", ")
         }

@@ -8,7 +8,6 @@ import destiny.core.astrology.IHoroscopeConfig
 import destiny.core.astrology.IHoroscopeModel
 import destiny.core.astrology.Planet
 import destiny.core.calendar.Location
-import destiny.core.toString
 import destiny.data.gauquelin.weka.InstanceIF
 import destiny.tools.Feature
 import destiny.tools.getTitle
@@ -57,7 +56,7 @@ class TimeLocation_House_Aspect_Instance(
     // ============ House =============
     //horoscopeContext.setHouseSystem(HouseSystem.PLACIDUS);
     for (p in Planet.values) {
-      val attrString = p.toString(Locale.ENGLISH).lowercase(Locale.getDefault())
+      val attrString = p.getTitle(Locale.ENGLISH).lowercase(Locale.getDefault())
       val attr = instances.attribute(attrString)
       val house = horoscope.getHouse(p)
       if (house != null) {
@@ -74,7 +73,7 @@ class TimeLocation_House_Aspect_Instance(
       val it = twoPoints.iterator()
       val p1 = it.next()
       val p2 = it.next()
-      val propName = p1.toString(Locale.ENGLISH).lowercase(Locale.getDefault()) + p2.toString(Locale.ENGLISH)
+      val propName = p1.getTitle(Locale.ENGLISH).lowercase(Locale.getDefault()) + p2.getTitle(Locale.ENGLISH)
 
       //看看是否有此 Attribute
       val attr = instances.attribute(propName)

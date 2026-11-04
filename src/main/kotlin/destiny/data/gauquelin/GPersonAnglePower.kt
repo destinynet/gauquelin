@@ -5,7 +5,6 @@
 package destiny.data.gauquelin
 
 import destiny.core.astrology.Planet
-import destiny.core.toString
 import java.io.Serializable
 import java.util.*
 
@@ -35,8 +34,8 @@ class GPersonAnglePower : Serializable {
   var plutoPower = 0.0
   fun setValue(planet: Planet, direction: String?, power: Double) {
     val r = RefUtil(this)
-    r.setValue(planet.toString(Locale.ENGLISH), direction)
-    r.setValue(planet.toString(Locale.ENGLISH) + "Power", power)
+    r.setValue(planet.getTitle(Locale.ENGLISH), direction)
+    r.setValue(planet.getTitle(Locale.ENGLISH) + "Power", power)
   }
 
   override fun toString(): String {
