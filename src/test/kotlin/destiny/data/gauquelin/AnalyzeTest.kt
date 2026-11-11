@@ -5,7 +5,6 @@ package destiny.data.gauquelin
 
 import destiny.core.DestinyCoreContext
 import destiny.core.astrology.*
-import destiny.core.astrology.AspectCalculatorImplBuilder.Companion.aspectCalculatorImpl
 import destiny.core.calendar.TimeTools.toGmtJulDay
 import destiny.data.gauquelin.AbsMentalReader.Companion.halp
 import destiny.data.gauquelin.AbsMentalReader.Companion.md
@@ -35,7 +34,7 @@ class AnalyzeTest : DestinyCoreContext() {
 
   private val pointsToShow = setOf(*Planet.values, *Axis.array)
 
-  private val aspectCalculator = aspectCalculatorImpl { modern {} }
+  private val aspectCalculator = AspectCalculatorImpl(AspectEffectiveModern(), pointPosFuncMap)
 
   //private val horoAspectCalculator = HoroscopeAspectCalculator(aspectCalculator)
 
