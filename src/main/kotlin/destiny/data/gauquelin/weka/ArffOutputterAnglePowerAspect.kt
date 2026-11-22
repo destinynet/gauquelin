@@ -4,6 +4,7 @@
  */
 package destiny.data.gauquelin.weka
 
+import destiny.tools.getTitle
 import destiny.core.astrology.Planet
 import destiny.data.gauquelin.GPerson
 import destiny.data.gauquelin.RefUtil

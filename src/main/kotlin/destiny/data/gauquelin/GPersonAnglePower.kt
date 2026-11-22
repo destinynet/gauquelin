@@ -4,6 +4,7 @@
  */
 package destiny.data.gauquelin
 
+import destiny.tools.getTitle
 import destiny.core.astrology.Planet
 import java.io.Serializable
 import java.util.*
