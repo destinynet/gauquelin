@@ -19,14 +19,18 @@ import destiny.data.gauquelin.AbsProfReader.Companion.sports
 import destiny.tools.gauquelin.GPerson2
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.extension.ExtendWith
+import destiny.tools.spring.TestAppInit
+import destiny.tools.testing.Slow
 import org.springframework.test.context.ContextConfiguration
 import org.springframework.test.context.junit.jupiter.SpringExtension
 import java.util.*
 import kotlin.test.Test
 
 @ExtendWith(SpringExtension::class)
+/** 對整份 Gauquelin 資料跑統計的研究批次，不是回歸測試 —— 一輪超過 10 分鐘，點名或 -Dslow=true 才跑 */
+@Slow
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@ContextConfiguration(locations = ["classpath:core.xml"])
+@ContextConfiguration(locations = ["classpath:core.xml"], initializers = [TestAppInit::class])
 class AnalyzeTest : DestinyCoreContext() {
 
   private val allMental = AbsMentalReader.acd.plus(halp).plus(md).plus(mdp).plus(sch)
@@ -34,7 +38,8 @@ class AnalyzeTest : DestinyCoreContext() {
 
   private val pointsToShow = setOf(*Planet.values, *Axis.array)
 
-  private val aspectCalculator = AspectCalculatorImpl(AspectEffectiveModern(), pointPosFuncMap)
+  // pointPosFuncMap 由 Spring 在建構之後才注入，欄位初始化時取用會 UninitializedPropertyAccessException
+  private val aspectCalculator by lazy { AspectCalculatorImpl(AspectEffectiveModern(), pointPosFuncMap) }
 
   //private val horoAspectCalculator = HoroscopeAspectCalculator(aspectCalculator)
 

@@ -50,10 +50,15 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
     Hospital.Baudelocque to Pair(48.50, 2.3333)
                                  )
 
-  fun read(): Sequence<Family> {
+  /**
+   * 惰性讀檔：stream 在 [sequence] 內開、迭代完才關。
+   * 不能寫成 `getResourceAsStream(...).use { ...lineSequence()... }` 直接回傳 ——
+   * `use` 在回傳當下就關了 stream，呼叫端一迭代就 `IOException: Stream closed`。
+   */
+  fun read(): Sequence<Family> = sequence {
 
-    return javaClass.getResourceAsStream(filename).use { iStream ->
-      iStream.bufferedReader(Charsets.UTF_8)
+    this@BirthReader.javaClass.getResourceAsStream(filename)!!.use { iStream ->
+      val families = iStream.bufferedReader(Charsets.UTF_8)
         .lineSequence()
         .filterNot { it.startsWith("#") }
         .filterNot { it.length == 0 }
@@ -71,6 +76,7 @@ class BirthReader(val filename: String, val hospital: Hospital?, val city: City)
             }
           }
         }
+      yieldAll(families)
     }
 
   } // read
